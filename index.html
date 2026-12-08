@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java - Basics</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#FEF2F2}
+.top{text-align:center;padding:30px 16px;background:linear-gradient(135deg,#DC2626,#F87171);color:#fff;border-radius:0 0 30px 30px}
+.box{max-width:600px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 3px 12px rgba(0,0,0,.06);text-align:center}
+.code{background:#1E293B;color:#4ADE80;padding:14px;border-radius:12px;text-align:left;font-family:monospace;font-size:13px;white-space:pre-wrap;margin-top:10px}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-bottom:10px}
+.btn{background:#DC2626;color:#fff;border:none;padding:13px;border-radius:20px;font-weight:bold;width:100%;cursor:pointer;margin-bottom:10px}
+.q{border:1px solid #FECACA;border-radius:12px;padding:12px;margin-bottom:8px;text-align:left;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="top"><h1>☕ Java - Basics</h1><p>Core Java + OOP + Interview Qs</p></div>
+<div class="box">
+<div class="card"><h2>Java Code - Click to Run</h2>
+<div id="javaQs"></div>
+<div class="code" id="javaCode">Click a program above to see code</div>
+<p id="javaOut" style="font-weight:bold;margin-top:10px;color:#DC2626;"></p>
+</div>
+<div class="card"><h2>String Reverser - Live</h2><input id="jStr" placeholder="Enter word - Eg: Divyanshi"><button class="btn" onclick="revStr()">Reverse String</button><p id="jRes" style="font-weight:bold;"></p></div>
+<div class="card"><h2>Even / Odd Checker</h2><input id="jNum" type="number" placeholder="Enter number"><button class="btn" style="background:#2563EB;" onclick="checkEven()">Check</button><p id="jEven" style="font-weight:bold;margin-top:10px;"></p></div>
+</div>
+<script>
+let programs=[
+{title:"1. Hello World",code:"class Main {\n  public static void main(String[] args){\n    System.out.println(\"Hello World\");\n  }\n}",out:"Output: Hello World"},
+{title:"2. Even Odd",code:"if(n % 2 == 0)\n  System.out.println(\"Even\");\nelse\n  System.out.println(\"Odd\");",out:"Logic: n % 2 == 0 means Even"},
+{title:"3. Factorial with Loop",code:"int fact=1;\nfor(int i=1;i<=5;i++)\n  fact = fact * i;\n// Output: 120",out:"Output: 120"},
+{title:"4. Class & Object",code:"class Student {\n  String name;\n  void study(){\n    System.out.println(name+\" is studying\");\n  }\n}",out:"Object: Student s = new Student();"}
+];
+document.getElementById('javaQs').innerHTML=programs.map((p,i)=>`<div class="q" onclick="showJava(${i})"><b>${p.title}</b></div>`).join('');
+function showJava(i){document.getElementById('javaCode').innerText=programs[i].code;document.getElementById('javaOut').innerText=programs[i].out;}
+function revStr(){let s=document.getElementById('jStr').value;if(!s){alert('Enter word');return;}document.getElementById('jRes').innerText='Reversed: '+s.split('').reverse().join('');}
+function checkEven(){let n=document.getElementById('jNum').value;if(n==''){alert('Enter number');return;}document.getElementById('jEven').innerText=n+' is '+(n%2==0?'Even ✅':'Odd ✅');}
+</script>
+</body>
+</html>
